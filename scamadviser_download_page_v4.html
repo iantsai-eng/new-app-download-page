@@ -1,0 +1,447 @@
+
+<style>
+:root{--r:#E02020;--rd:#B01818;--rl:#FDEAEA;--rm:#F5C0C0;--dk:#1A1A2E;--tx:#2D2D2D;--mu:#6B6B7A;--br:rgba(224,32,32,0.15);--wh:#FFFFFF;--bg:#F8F8FA;}
+*{box-sizing:border-box;margin:0;padding:0;}
+.sa{font-family:'DM Sans','Segoe UI',sans-serif;color:var(--tx);background:var(--bg);max-width:900px;margin:0 auto;padding:0 0 48px;}
+
+.hero{background:#1A1A2E;padding:48px 40px 40px;position:relative;overflow:hidden;display:flex;align-items:center;gap:32px;}
+.hero-left{flex:1;min-width:0;}
+.hero-right{flex-shrink:0;display:flex;align-items:flex-end;gap:16px;padding-bottom:4px;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;}
+.el{width:28px;height:2px;background:var(--r);border-radius:2px;}
+.eyebrow span{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#FF8888;}
+.hero h1{font-size:30px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:14px;}
+.hero h1 em{font-style:normal;color:var(--r);}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.62);line-height:1.68;max-width:440px;margin-bottom:10px;}
+.prow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px;margin-top:5px;}
+.ppill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:4px 11px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,0.72);}
+.ppill i{font-size:13px;color:rgba(255,255,255,0.45);}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;}
+.bhp{display:inline-flex;align-items:center;gap:7px;background:var(--r);color:#fff;font-size:13.5px;font-weight:700;padding:10px 20px;border-radius:8px;border:none;cursor:pointer;transition:background 0.14s;font-family:inherit;}
+.bhp:hover{background:var(--rd);}
+.bhg{display:inline-flex;align-items:center;gap:7px;background:transparent;color:rgba(255,255,255,0.8);font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);cursor:pointer;transition:border-color 0.14s;font-family:inherit;}
+.bhg:hover{border-color:rgba(255,255,255,0.5);color:#fff;}
+
+.phone-wrap{position:relative;width:76px;height:148px;}
+.phone-body{position:absolute;inset:0;background:#0E0E1A;border-radius:16px;border:2.5px solid rgba(255,255,255,0.18);}
+.phone-notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:22px;height:5px;background:#0E0E1A;border-radius:3px;z-index:3;}
+.phone-notch-bar{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:30px;height:7px;background:rgba(255,255,255,0.06);border-radius:4px;z-index:2;}
+.phone-screen{position:absolute;top:14px;left:3px;right:3px;bottom:8px;background:#F2F2F2;border-radius:12px;overflow:hidden;}
+.ps-top{background:#E02020;height:22px;display:flex;align-items:center;padding:0 6px;gap:4px;}
+.ps-logo{color:#fff;font-size:8px;font-weight:800;letter-spacing:0.03em;}
+.ps-url{background:rgba(255,255,255,0.25);border-radius:3px;height:10px;width:38px;margin-left:auto;}
+.ps-search{background:#fff;margin:5px 4px 3px;border-radius:4px;height:14px;display:flex;align-items:center;padding:0 5px;gap:3px;}
+.ps-search-icon{width:7px;height:7px;border:1.5px solid #ccc;border-radius:50%;}
+.ps-search-text{font-size:5px;color:#aaa;}
+.ps-score-area{padding:3px 4px 0;}
+.ps-score-box{background:#fff;border-radius:4px;padding:4px 5px;}
+.ps-score-label{font-size:5px;color:#888;margin-bottom:2px;}
+.ps-score-num{font-size:14px;font-weight:800;color:#E02020;line-height:1;}
+.ps-score-sub{font-size:4px;color:#aaa;margin-top:1px;}
+.ps-badge{display:inline-flex;align-items:center;gap:2px;background:#FDEAEA;border-radius:3px;padding:2px 4px;margin-top:3px;}
+.ps-badge-dot{width:4px;height:4px;background:#E02020;border-radius:50%;}
+.ps-badge-text{font-size:4.5px;color:#B01818;font-weight:700;}
+.ps-lines{padding:4px 4px 0;display:flex;flex-direction:column;gap:2px;}
+.ps-line{height:4px;background:#E8E8E8;border-radius:2px;}
+
+.desktop-wrap{position:relative;width:148px;height:110px;}
+.desk-body{position:absolute;inset:0;background:#0E0E1A;border-radius:8px;border:2px solid rgba(255,255,255,0.15);}
+.desk-bar{position:absolute;top:0;left:0;right:0;height:14px;background:#1A1A2E;border-radius:6px 6px 0 0;display:flex;align-items:center;padding:0 6px;gap:4px;}
+.desk-dot{width:5px;height:5px;border-radius:50%;}
+.desk-url{flex:1;background:rgba(255,255,255,0.1);border-radius:3px;height:7px;margin:0 6px;}
+.desk-screen{position:absolute;top:14px;left:2px;right:2px;bottom:2px;background:#F5F5F5;border-radius:0 0 5px 5px;overflow:hidden;}
+.ds-nav{background:#E02020;height:16px;display:flex;align-items:center;padding:0 6px;gap:6px;}
+.ds-nav-logo{color:#fff;font-size:7px;font-weight:800;letter-spacing:0.03em;}
+.ds-nav-links{display:flex;gap:5px;margin-left:auto;}
+.ds-nav-link{width:16px;height:5px;background:rgba(255,255,255,0.35);border-radius:2px;}
+.ds-hero-area{background:#1A1A2E;height:32px;display:flex;align-items:center;padding:0 6px;gap:6px;}
+.ds-hero-text{display:flex;flex-direction:column;gap:2px;flex:1;}
+.ds-h-line1{width:50px;height:4px;background:rgba(255,255,255,0.8);border-radius:2px;}
+.ds-h-line2{width:38px;height:3px;background:rgba(255,255,255,0.4);border-radius:2px;}
+.ds-search-box{background:#fff;border-radius:4px;height:14px;margin:4px 6px;display:flex;align-items:center;padding:0 5px;gap:3px;}
+.ds-search-i{width:7px;height:7px;border:1.5px solid #ccc;border-radius:50%;}
+.ds-search-t{font-size:4.5px;color:#bbb;}
+.ds-search-btn{background:#E02020;border-radius:2px;padding:1px 4px;font-size:3.5px;color:#fff;font-weight:700;margin-left:auto;}
+.ds-cards{display:flex;gap:3px;padding:3px 6px;}
+.ds-card{flex:1;background:#fff;border-radius:3px;padding:3px;display:flex;flex-direction:column;gap:1.5px;}
+.ds-card-bar{height:3px;background:#FDEAEA;border-radius:1px;}
+.ds-card-line{height:2px;background:#eee;border-radius:1px;}
+
+.desk-stand{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:30px;height:12px;background:rgba(255,255,255,0.1);border-radius:0 0 3px 3px;clip-path:polygon(25% 0%,75% 0%,100% 100%,0% 100%);}
+.desk-base{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:50px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;}
+
+.tbar{background:var(--wh);border-bottom:1px solid var(--br);padding:12px 40px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;}
+.ti{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);font-weight:500;}
+.td{width:6px;height:6px;background:var(--r);border-radius:50%;flex-shrink:0;}
+
+.csec{padding:34px 40px 0;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.cc{background:var(--wh);border:1.5px solid var(--br);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:15px;}
+.cc.feat{border:2px solid var(--r);}
+.ccbadge{display:inline-block;background:var(--r);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:3px 10px;border-radius:20px;align-self:flex-start;margin-bottom:-3px;}
+.cchd{display:flex;align-items:center;gap:13px;}
+.ccicon{width:50px;height:50px;background:var(--rl);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--r);flex-shrink:0;}
+.cchd h2{font-size:17px;font-weight:800;color:var(--dk);margin-bottom:3px;}
+.cchd p{font-size:12px;color:var(--mu);}
+.cdv{height:1px;background:var(--br);}
+.cfl{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.cfl li{font-size:13px;color:var(--tx);display:flex;align-items:flex-start;gap:8px;line-height:1.45;}
+.cfl li::before{content:'';width:5px;height:5px;background:var(--r);border-radius:50%;margin-top:5px;flex-shrink:0;}
+.cdls{display:flex;flex-direction:column;gap:7px;margin-top:auto;}
+.bdp{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--r);color:#fff;font-size:13px;font-weight:700;padding:10px 14px;border-radius:9px;text-decoration:none;transition:background 0.14s;}
+.bdp:hover{background:var(--rd);}
+.bdo{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:var(--r);font-size:13px;font-weight:700;padding:9px 14px;border-radius:9px;text-decoration:none;border:1.5px solid var(--rm);transition:background 0.14s,border-color 0.14s;}
+.bdo:hover{background:var(--rl);border-color:var(--r);}
+
+.sec{padding:38px 40px 0;}
+.sl{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--r);margin-bottom:5px;}
+.st{font-size:22px;font-weight:800;color:var(--dk);margin-bottom:5px;}
+.ss{font-size:14px;color:var(--mu);margin-bottom:20px;}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.fc{background:var(--wh);border:1px solid var(--br);border-radius:12px;padding:18px;}
+.fci{width:36px;height:36px;background:var(--rl);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:18px;color:var(--r);}
+.fc h3{font-size:13px;font-weight:700;color:var(--dk);margin-bottom:4px;}
+.fc p{font-size:12.5px;color:var(--mu);line-height:1.55;}
+.div{height:1px;background:var(--br);margin:32px 40px 0;}
+.srow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sb{background:var(--wh);border:1px solid var(--br);border-radius:12px;padding:18px 20px;}
+.sb h4{font-size:13px;font-weight:700;color:var(--dk);margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:7px;}
+.step{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.sn{width:20px;height:20px;background:var(--r);color:#fff;font-size:10.5px;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.stx{font-size:12.5px;color:var(--tx);line-height:1.5;}
+.stx strong{color:var(--dk);font-weight:700;}
+
+.clink-box{background:var(--wh);border:1px solid var(--br);border-radius:14px;padding:24px 26px;}
+.clink-box p{font-size:13.5px;color:var(--mu);line-height:1.7;margin-bottom:11px;}
+.clink-box p:last-child{margin-bottom:0;}
+.clink-box a{color:var(--r);font-weight:700;text-decoration:none;}
+.clink-box a:hover{text-decoration:underline;}
+
+.scam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.scard{background:var(--wh);border:1px solid var(--br);border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:10px;text-decoration:none;transition:border-color 0.14s,background 0.14s;}
+.scard:hover{border-color:rgba(224,32,32,0.4);background:var(--rl);}
+.scicon{width:33px;height:33px;background:var(--rl);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--r);flex-shrink:0;}
+.scard:hover .scicon{background:rgba(224,32,32,0.15);}
+.sct{font-size:12.5px;font-weight:700;color:var(--dk);line-height:1.3;}
+.scs{font-size:11px;color:var(--mu);margin-top:2px;}
+
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
+.why-prose p{font-size:13.5px;color:var(--mu);line-height:1.7;margin-bottom:11px;}
+.why-prose p:last-child{margin-bottom:0;}
+.why-prose a{color:var(--r);font-weight:700;text-decoration:none;}
+.why-prose a:hover{text-decoration:underline;}
+.pnote{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-top:13px;}
+.why-side{display:flex;flex-direction:column;gap:12px;}
+.abox{background:var(--rl);border:1px solid var(--rm);border-radius:12px;padding:16px 18px;}
+.abox strong{display:block;font-size:13px;font-weight:800;color:#5A0C0C;margin-bottom:5px;}
+.abox p{font-size:12.5px;color:#7A1010;line-height:1.55;}
+.cbox{background:var(--wh);border:1px solid var(--br);border-radius:12px;padding:16px 18px;}
+.cbox strong{display:block;font-size:13px;font-weight:800;color:var(--dk);margin-bottom:5px;}
+.cbox p{font-size:12.5px;color:var(--mu);line-height:1.55;}
+
+.faq-item{border-bottom:1px solid var(--br);padding:13px 0;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{font-size:14px;font-weight:700;color:var(--dk);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none;}
+.faq-q i{font-size:16px;color:var(--r);flex-shrink:0;transition:transform 0.2s;}
+.faq-a{font-size:13px;color:var(--mu);line-height:1.65;max-height:0;overflow:hidden;transition:max-height 0.25s ease,padding 0.2s;}
+.faq-item.open .faq-a{max-height:200px;padding-top:9px;}
+.faq-item.open .faq-q i{transform:rotate(180deg);}
+
+.fcta{margin:30px 40px 0;background:#1A1A2E;border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.fcta h3{font-size:19px;font-weight:800;color:#fff;margin-bottom:5px;}
+.fcta p{font-size:13px;color:rgba(255,255,255,0.52);}
+.fbtns{display:flex;gap:9px;flex-wrap:wrap;}
+.bfp{display:inline-flex;align-items:center;gap:6px;background:var(--r);color:#fff;font-size:13px;font-weight:700;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;transition:background 0.14s;font-family:inherit;}
+.bfp:hover{background:var(--rd);}
+.bfg{display:inline-flex;align-items:center;gap:6px;background:transparent;color:rgba(255,255,255,0.78);font-size:13px;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:border-color 0.14s;font-family:inherit;}
+.bfg:hover{border-color:rgba(255,255,255,0.48);}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<div class="sa">
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><div class="el"></div><span>Free scam protection tools</span></div>
+    <h1>Download ScamAdviser App<br>and <em>Browser Extension</em></h1>
+    <p class="hero-desc">Instant scam detection on your phone and browser. Check suspicious links before you tap, shop, or pay, and analyze websites in real time using 40+ independent data points.</p>
+    <div class="prow">
+      <div class="ppill"><i class="ti ti-brand-android" aria-hidden="true"></i> Android</div>
+      <div class="ppill"><i class="ti ti-brand-apple" aria-hidden="true"></i> iOS</div>
+      <div class="ppill"><i class="ti ti-brand-chrome" aria-hidden="true"></i> Chrome</div>
+      <div class="ppill"><i class="ti ti-browser" aria-hidden="true"></i> Edge</div>
+      <div class="ppill"><i class="ti ti-browser" aria-hidden="true"></i> Safari</div>
+    </div>
+    <div class="hero-ctas">
+      <button class="bhp" onclick="document.getElementById('get-protected').scrollIntoView({behavior:'smooth'})"><i class="ti ti-shield-check" aria-hidden="true"></i> Get scam protection</button>
+      <button class="bhg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})"><i class="ti ti-player-play" aria-hidden="true"></i> See how it works</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="phone-wrap">
+      <div class="phone-body"></div>
+      <div class="phone-notch-bar"></div>
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="ps-top">
+          <span class="ps-logo">ScamAdviser</span>
+          <div class="ps-url"></div>
+        </div>
+        <div class="ps-search">
+          <div class="ps-search-icon"></div>
+          <span class="ps-search-text">scamadviser.com</span>
+        </div>
+        <div class="ps-score-area">
+          <div class="ps-score-box">
+            <div class="ps-score-label">Trust Score</div>
+            <div class="ps-score-num">14</div>
+            <div class="ps-score-sub">Low trust · Proceed with caution</div>
+            <div class="ps-badge"><div class="ps-badge-dot"></div><span class="ps-badge-text">Suspicious site detected</span></div>
+          </div>
+        </div>
+        <div class="ps-lines">
+          <div class="ps-line" style="width:85%"></div>
+          <div class="ps-line" style="width:65%"></div>
+          <div class="ps-line" style="width:75%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;padding-bottom:15px;">
+      <div class="desktop-wrap">
+        <div class="desk-body"></div>
+        <div class="desk-bar">
+          <div class="desk-dot" style="background:#ff6058;"></div>
+          <div class="desk-dot" style="background:#ffbc2e;"></div>
+          <div class="desk-dot" style="background:#29c941;"></div>
+          <div class="desk-url"></div>
+        </div>
+        <div class="desk-screen">
+          <div class="ds-nav">
+            <span class="ds-nav-logo">ScamAdviser</span>
+            <div class="ds-nav-links">
+              <div class="ds-nav-link"></div>
+              <div class="ds-nav-link"></div>
+              <div class="ds-nav-link"></div>
+            </div>
+          </div>
+          <div class="ds-hero-area">
+            <div class="ds-hero-text">
+              <div class="ds-h-line1"></div>
+              <div class="ds-h-line2"></div>
+            </div>
+          </div>
+          <div class="ds-search-box">
+            <div class="ds-search-i"></div>
+            <span class="ds-search-t">Check a website...</span>
+            <div class="ds-search-btn">Check</div>
+          </div>
+          <div class="ds-cards">
+            <div class="ds-card"><div class="ds-card-bar"></div><div class="ds-card-line"></div><div class="ds-card-line" style="width:70%"></div></div>
+            <div class="ds-card"><div class="ds-card-bar"></div><div class="ds-card-line"></div><div class="ds-card-line" style="width:60%"></div></div>
+            <div class="ds-card"><div class="ds-card-bar"></div><div class="ds-card-line"></div><div class="ds-card-line" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="desk-stand"></div>
+      <div class="desk-base"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tbar">
+  <div class="ti"><span class="td"></span>Millions of websites checked</div>
+  <div class="ti"><span class="td"></span>40+ data points per scan</div>
+  <div class="ti"><span class="td"></span>Free &amp; unlimited</div>
+  <div class="ti"><span class="td"></span>No account required</div>
+  <div class="ti"><span class="td"></span>No personal data stored</div>
+</div>
+
+<div class="csec" id="get-protected">
+  <div class="cgrid">
+    <div class="cc feat">
+      <div class="ccbadge">Most popular</div>
+      <div class="cchd">
+        <div class="ccicon"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+        <div><h2>Get the App</h2><p>Android &amp; iOS · Beta · Free</p></div>
+      </div>
+      <div class="cdv"></div>
+      <ul class="cfl">
+        <li>Use the ScamAdviser app as a suspicious link checker</li>
+        <li>Share any link from any app for an instant result</li>
+        <li>Popup alerts before visiting suspicious sites</li>
+        <li>Requires Android 10 or iOS 14</li>
+      </ul>
+      <div class="cdls">
+        <a href="https://play.google.com/store/apps/details?id=com.scamadviser.app" class="bdp"><i class="ti ti-brand-android" aria-hidden="true"></i> Android — Google Play</a>
+        <a href="https://apps.apple.com/app/scamadviser" class="bdo"><i class="ti ti-brand-apple" aria-hidden="true"></i> iOS — App Store</a>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cchd">
+        <div class="ccicon"><i class="ti ti-puzzle" aria-hidden="true"></i></div>
+        <div><h2>Get the Browser Extension</h2><p>Chrome · Edge · Safari · Free</p></div>
+      </div>
+      <div class="cdv"></div>
+      <ul class="cfl">
+        <li>Use ScamAdviser Chrome extension, Edge extension, or Safari extension for website warnings</li>
+        <li>Automatic scam alerts as you browse on desktop</li>
+        <li>Adjustable protection level — standard to strong</li>
+        <li>No account or sign-up needed</li>
+      </ul>
+      <div class="cdls">
+        <a href="https://chrome.google.com/webstore/detail/scamadviser" class="bdp"><i class="ti ti-brand-chrome" aria-hidden="true"></i> Chrome — Web Store</a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/scamadviser" class="bdo"><i class="ti ti-browser" aria-hidden="true"></i> Edge — Add-ons Store</a>
+        <a href="https://apps.apple.com/app/scamadviser-safari" class="bdo"><i class="ti ti-browser" aria-hidden="true"></i> Safari — App Store</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="how-it-works">
+  <p class="sl">How it works</p>
+  <p class="st">Check websites in seconds</p>
+  <p class="ss">Use the ScamAdviser app and browser extension in simple steps.</p>
+  <div class="srow">
+    <div class="sb">
+      <h4><i class="ti ti-device-mobile" aria-hidden="true" style="color:var(--r);font-size:16px;"></i> Using the app</h4>
+      <div class="step"><div class="sn">1</div><div class="stx"><strong>Install:</strong> Click the Android or iOS download button above.</div></div>
+      <div class="step"><div class="sn">2</div><div class="stx"><strong>Share a link:</strong> Long-press any link in an app, message, email, or browser and share it to ScamAdviser.</div></div>
+      <div class="step"><div class="sn">3</div><div class="stx"><strong>Get your result:</strong> The app shows a Trust Score, which helps you understand how safe or risky a website looks before you continue.</div></div>
+    </div>
+    <div class="sb">
+      <h4><i class="ti ti-puzzle" aria-hidden="true" style="color:var(--r);font-size:16px;"></i> Using the extension</h4>
+      <div class="step"><div class="sn">1</div><div class="stx"><strong>Install:</strong> Choose the browser extension for Chrome, Edge, or Safari.</div></div>
+      <div class="step"><div class="sn">2</div><div class="stx"><strong>Configure:</strong> Click the extension icon and choose your protection level.</div></div>
+      <div class="step"><div class="sn">3</div><div class="stx"><strong>Browse with alerts:</strong> ScamAdviser checks websites while you browse and warns you when a site looks risky.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="app-features">
+  <p class="sl">Mobile app</p>
+  <p class="st">ScamAdviser App — features</p>
+  <p class="ss">Available for Android 10+ and iOS 14+</p>
+  <div class="fgrid">
+    <div class="fc"><div class="fci"><i class="ti ti-shield-check" aria-hidden="true"></i></div><h3>Real-time link scanning</h3><p>URLs are checked instantly against ScamAdviser's scam database before you open them.</p></div>
+    <div class="fc"><div class="fci"><i class="ti ti-share" aria-hidden="true"></i></div><h3>Works in any app</h3><p>Long-press any link, share it to ScamAdviser, and get a result without leaving your current app.</p></div>
+    <div class="fc"><div class="fci"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><h3>Instant popup alerts</h3><p>A warning appears automatically if a site looks suspicious, before you engage.</p></div>
+  </div>
+</div>
+
+<div class="sec" style="margin-top:10px;" id="extension-features">
+  <p class="sl">Browser extension</p>
+  <p class="st">ScamAdviser Browser Extension — features</p>
+  <p class="ss">Use a scam detection browser extension for automatic alerts while you browse on desktop.</p>
+  <div class="fgrid">
+    <div class="fc"><div class="fci"><i class="ti ti-browsers" aria-hidden="true"></i></div><h3>Wide compatibility</h3><p>Use ScamAdviser while browsing on all major desktop browsers.</p></div>
+    <div class="fc"><div class="fci"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div><h3>Customizable protection</h3><p>Set your preferred level of protection, from standard to strong, in one click.</p></div>
+    <div class="fc"><div class="fci"><i class="ti ti-infinity" aria-hidden="true"></i></div><h3>Free and unlimited</h3><p>Install the extension on your devices with no subscriptions and no limits.</p></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="check-links">
+  <p class="sl">Stay protected</p>
+  <p class="st">Check suspicious links before you click</p>
+  <p class="ss">Scam links reach people through everyday channels — here's what to watch for.</p>
+  <div class="clink-box">
+    <p>Scam links often arrive through text messages, emails, search ads, social media posts, and marketplace chats. Some lead to phishing pages that steal logins or card details. Others lead to fake online stores, investment fraud pages, or identity theft forms.</p>
+    <p>ScamAdviser helps you check the website behind the link before you continue. You can also <a href="https://www.scamadviser.com/home">check any website</a> manually on ScamAdviser.com when you want a second opinion.</p>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="why-scamadviser">
+  <p class="sl">About</p>
+  <p class="st">Why ScamAdviser?</p>
+  <p class="ss">A trusted global watchdog against online fraud.</p>
+  <div class="why-grid">
+    <div class="why-prose">
+      <p>ScamAdviser.com is a global watchdog against scams with a vast database of millions of websites and thousands of new entries added daily. Our tools are designed to protect you without getting in your way.</p>
+      <p>Our algorithm reviews more than 40 website data points and compares them with known scam patterns, public website signals, and ScamAdviser's database of millions of websites. If a page looks suspicious, the app or extension can warn you before you share details, pay, or continue.</p>
+      <p>You stay in control. ScamAdviser gives you the warning, then you decide what to do next.</p>
+      <p>You can also <a href="https://www.scamadviser.com/report-a-scam">report a scam</a>, read our guide on <a href="https://www.scamadviser.com/articles/how-to-recognise-a-scam">how to recognize a scam website</a>, or learn <a href="https://www.scamadviser.com/how-to-get-your-money-back-from-a-scam">how to get your money back from a scam</a> if you already paid.</p>
+      <div class="pnote"><i class="ti ti-lock" aria-hidden="true" style="font-size:13px;"></i> We never store your personal data or record your page visits.</div>
+    </div>
+    <div class="why-side">
+      <div class="abox"><strong>40+ data points per website</strong><p>Our algorithm compares each site against known scam patterns, public signals, and our database of millions of websites — so you get a reliable result fast.</p></div>
+      <div class="cbox"><strong>You stay in control</strong><p>ScamAdviser gives you the warning. You decide what to do next. No personal data is collected, no browsing history is stored.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="scam-types">
+  <p class="sl">Scam types</p>
+  <p class="st">Scam types we help you avoid</p>
+  <p class="ss">Learn about the most common online scams — and how to spot them.</p>
+  <div class="scam-grid">
+    <a href="https://www.scamadviser.com/articles/investment-scams" class="scard"><div class="scicon"><i class="ti ti-chart-line" aria-hidden="true"></i></div><div><div class="sct">Investment fraud</div><div class="scs">Spot fake investment sites</div></div></a>
+    <a href="https://www.scamadviser.com/articles/fake-shopping-websites-how-to-check-a-store" class="scard"><div class="scicon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div><div><div class="sct">Fake shopping sites</div><div class="scs">Check online stores safely</div></div></a>
+    <a href="https://www.scamadviser.com/articles/romance-and-dating-scams" class="scard"><div class="scicon"><i class="ti ti-heart" aria-hidden="true"></i></div><div><div class="sct">Romance scams</div><div class="scs">Recognize dating fraud</div></div></a>
+    <a href="https://www.scamadviser.com/articles/fake-job-scams" class="scard"><div class="scicon"><i class="ti ti-briefcase" aria-hidden="true"></i></div><div><div class="sct">Job scams</div><div class="scs">Avoid fake job offers</div></div></a>
+    <a href="https://www.scamadviser.com/articles/how-to-recognize-a-phishing-scam" class="scard"><div class="scicon"><i class="ti ti-fish" aria-hidden="true"></i></div><div><div class="sct">Phishing</div><div class="scs">Identify phishing attempts</div></div></a>
+    <a href="https://www.scamadviser.com/articles/gift-card-scams" class="scard"><div class="scicon"><i class="ti ti-gift" aria-hidden="true"></i></div><div><div class="sct">Gift card scams</div><div class="scs">Don't get caught out</div></div></a>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div class="sec" id="faq">
+  <p class="sl">FAQ</p>
+  <p class="st">Frequently asked questions</p>
+  <p class="ss" style="margin-bottom:8px;">Quick answers about the ScamAdviser app and browser extension.</p>
+  <div style="background:var(--wh);border:1px solid var(--br);border-radius:14px;padding:8px 22px;">
+    <div class="faq-item">
+      <div class="faq-q">Is the ScamAdviser app free?<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">Yes, the ScamAdviser app is free to install and use.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does ScamAdviser have a browser extension?<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">Yes, ScamAdviser has browser extensions for Chrome, Edge, and Safari.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can ScamAdviser check phishing links?<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">ScamAdviser can help you review phishing-style links by checking the website behind the link before you interact with it.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is the difference between the app and browser extension?<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">The app works best for mobile links, while the browser extension works best for website warnings during desktop browsing.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I use ScamAdviser as a website scam checker?<i class="ti ti-chevron-down" aria-hidden="true"></i></div>
+      <div class="faq-a">Yes, you can use ScamAdviser to check websites manually or use the app and extension for faster checks while you browse.</div>
+    </div>
+  </div>
+</div>
+
+<div class="fcta">
+  <div>
+    <h3>Start browsing safely today</h3>
+    <p>Free for everyone. No sign-up. Works on mobile and all major browsers.</p>
+  </div>
+  <div class="fbtns">
+    <button class="bfp" onclick="document.getElementById('get-protected').scrollIntoView({behavior:'smooth'})"><i class="ti ti-shield-check" aria-hidden="true"></i> Get scam protection</button>
+    <button class="bfg" onclick="document.getElementById('get-protected').scrollIntoView({behavior:'smooth'})"><i class="ti ti-puzzle" aria-hidden="true"></i> Add to browser</button>
+  </div>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+</script>

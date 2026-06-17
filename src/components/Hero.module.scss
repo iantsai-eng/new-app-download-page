@@ -1,0 +1,406 @@
+.hero {
+  background: #1A1A2E;
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  @media (max-width: 700px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 20px 28px;
+    gap: 24px;
+  }
+}
+
+.heroLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.heroRight {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 4px;
+
+  @media (max-width: 700px) {
+    align-self: center;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+
+  span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #FF8888;
+  }
+}
+
+.el {
+  width: 28px;
+  height: 2px;
+  background: var(--r);
+  border-radius: 2px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 14px;
+
+  @media (max-width: 700px) {
+    font-size: 24px;
+  }
+
+  em {
+    font-style: normal;
+    color: var(--r);
+  }
+}
+
+.heroDesc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.68;
+  max-width: 440px;
+  margin-bottom: 10px;
+}
+
+.prow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 26px;
+  margin-top: 5px;
+}
+
+.ppill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.heroCtas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bhp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--r);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.14s;
+  font-family: inherit;
+
+  &:hover { background: var(--rd); }
+}
+
+.bhg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: border-color 0.14s;
+  font-family: inherit;
+
+  &:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+}
+
+// Phone mockup
+.phoneWrap {
+  position: relative;
+  width: 76px;
+  height: 148px;
+}
+
+.phoneBody {
+  position: absolute;
+  inset: 0;
+  background: #0E0E1A;
+  border-radius: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+}
+
+.phoneNotch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 5px;
+  background: #0E0E1A;
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.phoneNotchBar {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.phoneScreen {
+  position: absolute;
+  top: 14px;
+  left: 3px;
+  right: 3px;
+  bottom: 8px;
+  background: #F2F2F2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.psTop {
+  background: #E02020;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 4px;
+}
+
+.psLogo { color: #fff; font-size: 8px; font-weight: 800; letter-spacing: 0.03em; }
+
+.psUrl {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  height: 10px;
+  width: 38px;
+  margin-left: auto;
+}
+
+.psSearch {
+  background: #fff;
+  margin: 5px 4px 3px;
+  border-radius: 4px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  gap: 3px;
+}
+
+.psSearchIcon {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #ccc;
+  border-radius: 50%;
+}
+
+.psSearchText { font-size: 5px; color: #aaa; }
+
+.psScoreArea { padding: 3px 4px 0; }
+
+.psScoreBox {
+  background: #fff;
+  border-radius: 4px;
+  padding: 4px 5px;
+}
+
+.psScoreLabel { font-size: 5px; color: #888; margin-bottom: 2px; }
+.psScoreNum { font-size: 14px; font-weight: 800; color: #E02020; line-height: 1; }
+.psScoreSub { font-size: 4px; color: #aaa; margin-top: 1px; }
+
+.psBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #FDEAEA;
+  border-radius: 3px;
+  padding: 2px 4px;
+  margin-top: 3px;
+}
+
+.psBadgeDot { width: 4px; height: 4px; background: #E02020; border-radius: 50%; }
+.psBadgeText { font-size: 4.5px; color: #B01818; font-weight: 700; }
+
+.psLines {
+  padding: 4px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.psLine { height: 4px; background: #E8E8E8; border-radius: 2px; }
+
+// Desktop mockup
+.desktopWrap {
+  position: relative;
+  width: 148px;
+  height: 110px;
+}
+
+.deskBody {
+  position: absolute;
+  inset: 0;
+  background: #0E0E1A;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.deskBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: #1A1A2E;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 4px;
+}
+
+.deskDot { width: 5px; height: 5px; border-radius: 50%; }
+
+.deskUrl {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  height: 7px;
+  margin: 0 6px;
+}
+
+.deskScreen {
+  position: absolute;
+  top: 14px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: #F5F5F5;
+  border-radius: 0 0 5px 5px;
+  overflow: hidden;
+}
+
+.dsNav {
+  background: #E02020;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 6px;
+}
+
+.dsNavLogo { color: #fff; font-size: 7px; font-weight: 800; letter-spacing: 0.03em; }
+
+.dsNavLinks { display: flex; gap: 5px; margin-left: auto; }
+
+.dsNavLink { width: 16px; height: 5px; background: rgba(255, 255, 255, 0.35); border-radius: 2px; }
+
+.dsHeroArea {
+  background: #1A1A2E;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 6px;
+}
+
+.dsHeroText { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.dsHLine1 { width: 50px; height: 4px; background: rgba(255, 255, 255, 0.8); border-radius: 2px; }
+.dsHLine2 { width: 38px; height: 3px; background: rgba(255, 255, 255, 0.4); border-radius: 2px; }
+
+.dsSearchBox {
+  background: #fff;
+  border-radius: 4px;
+  height: 14px;
+  margin: 4px 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  gap: 3px;
+}
+
+.dsSearchI { width: 7px; height: 7px; border: 1.5px solid #ccc; border-radius: 50%; }
+.dsSearchT { font-size: 4.5px; color: #bbb; }
+.dsSearchBtn {
+  background: #E02020;
+  border-radius: 2px;
+  padding: 1px 4px;
+  font-size: 3.5px;
+  color: #fff;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.dsCards { display: flex; gap: 3px; padding: 3px 6px; }
+
+.dsCard {
+  flex: 1;
+  background: #fff;
+  border-radius: 3px;
+  padding: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.dsCardBar { height: 3px; background: #FDEAEA; border-radius: 1px; }
+.dsCardLine { height: 2px; background: #eee; border-radius: 1px; }
+
+.deskStand {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0 0 3px 3px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+}
+
+.deskBase {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}

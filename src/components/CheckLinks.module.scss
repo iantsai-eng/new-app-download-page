@@ -1,0 +1,53 @@
+.sec {
+  padding: 38px 40px 0;
+
+  @media (max-width: 580px) {
+    padding: 28px 20px 0;
+  }
+}
+
+.sl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--r);
+  margin-bottom: 5px;
+}
+
+.st {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dk);
+  margin-bottom: 5px;
+}
+
+.ss {
+  font-size: 14px;
+  color: var(--mu);
+  margin-bottom: 20px;
+}
+
+.clinkBox {
+  background: var(--wh);
+  border: 1px solid var(--br);
+  border-radius: 14px;
+  padding: 24px 26px;
+
+  p {
+    font-size: 13.5px;
+    color: var(--mu);
+    line-height: 1.7;
+    margin-bottom: 11px;
+
+    &:last-child { margin-bottom: 0; }
+  }
+
+  a {
+    color: var(--r);
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}

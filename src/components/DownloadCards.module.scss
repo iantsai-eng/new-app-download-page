@@ -1,0 +1,165 @@
+.csec {
+  padding: 34px 40px 0;
+
+  @media (max-width: 580px) {
+    padding: 24px 20px 0;
+  }
+}
+
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cc {
+  background: var(--wh);
+  border: 1.5px solid var(--br);
+  border-radius: 16px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  &.feat {
+    border: 2px solid var(--r);
+  }
+}
+
+.ccbadge {
+  display: inline-block;
+  background: var(--r);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  align-self: flex-start;
+  margin-bottom: -3px;
+}
+
+.cchd {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dk);
+    margin-bottom: 3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--mu);
+  }
+}
+
+.ccicon {
+  width: 50px;
+  height: 50px;
+  background: var(--rl);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--r);
+  flex-shrink: 0;
+}
+
+.cdv {
+  height: 1px;
+  background: var(--br);
+}
+
+.cfl {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  li {
+    font-size: 13px;
+    color: var(--tx);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.45;
+
+    &::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      background: var(--r);
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.cdls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.cdlsRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+
+  .bdp, .bdo {
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+.solo {
+  max-width: 520px;
+}
+
+.bdp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--r);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: background 0.14s;
+
+  &:hover { background: var(--rd); }
+}
+
+.bdo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  color: var(--r);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  border: 1.5px solid var(--rm);
+  transition: background 0.14s, border-color 0.14s;
+
+  &:hover { background: var(--rl); border-color: var(--r); }
+}

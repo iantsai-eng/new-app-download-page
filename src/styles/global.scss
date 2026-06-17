@@ -1,0 +1,29 @@
+@use 'tokens';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: var(--tx);
+  background: var(--bg);
+}
+
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--br);
+  margin: 32px 40px 0;
+
+  @media (max-width: 580px) {
+    margin: 24px 20px 0;
+  }
+}
