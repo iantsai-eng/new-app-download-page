@@ -50,6 +50,7 @@
   transition: background 0.14s;
   font-family: inherit;
   text-decoration: none;
+  /* kept for <a> usage */
 
   &:hover { background: var(--rd); }
 }
@@ -69,6 +70,7 @@
   transition: border-color 0.14s;
   font-family: inherit;
   text-decoration: none;
+  /* kept for <a> usage */
 
   &:hover { border-color: rgba(255, 255, 255, 0.48); color: #fff; }
 }

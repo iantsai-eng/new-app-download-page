@@ -1,22 +1,20 @@
-import { IconShieldCheck, IconPuzzle } from '@tabler/icons-react'
+import { IconBrandAndroid, IconBrandApple } from '@tabler/icons-react'
 import styles from './FooterCTA.module.scss'
 
 export default function FooterCTA() {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-
   return (
     <div className={styles.fcta}>
       <div>
-        <h3>Start browsing safely today</h3>
-        <p>Free for everyone. No sign-up. Works on mobile and all major browsers.</p>
+        <h3>Start protecting yourself today</h3>
+        <p>Free for everyone. No sign-up. Works on Android and iOS.</p>
       </div>
       <div className={styles.fbtns}>
-        <button className={styles.bfp} onClick={() => scrollTo('get-protected')}>
-          <IconShieldCheck size={16} aria-hidden /> Get scam protection
-        </button>
-        <button className={styles.bfg} onClick={() => scrollTo('get-protected')}>
-          <IconPuzzle size={16} aria-hidden /> Add to browser
-        </button>
+        <a href="https://play.google.com/store/apps/details?id=com.tech.scamadviser" className={styles.bfp}>
+          <IconBrandAndroid size={16} aria-hidden /> Android — Google Play
+        </a>
+        <a href="https://apps.apple.com/us/app/scamadviser-scam-checker/id6480509109" className={styles.bfg}>
+          <IconBrandApple size={16} aria-hidden /> iOS — App Store
+        </a>
       </div>
     </div>
   )

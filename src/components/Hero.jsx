@@ -1,6 +1,6 @@
 import {
   IconShieldCheck, IconPlayerPlay,
-  IconBrandAndroid, IconBrandApple, IconBrandChrome, IconBrowser,
+  IconBrandAndroid, IconBrandApple,
 } from '@tabler/icons-react'
 import styles from './Hero.module.scss'
 
@@ -98,17 +98,14 @@ export default function Hero() {
           <div className={styles.el} />
           <span>Free scam protection tools</span>
         </div>
-        <h1>Download ScamAdviser App<br />and <em>Browser Extension</em></h1>
+        <h1>Download the<br /><em>ScamAdviser App</em></h1>
         <p className={styles.heroDesc}>
-          Instant scam detection on your phone and browser. Check suspicious links before you tap, shop, or pay, and analyze websites in real time using 40+ independent data points.
+          Instant scam detection on your phone. Check suspicious links before you tap, shop, or pay, and analyze websites in real time using 40+ independent data points.
         </p>
         <div className={styles.prow}>
           {[
             [IconBrandAndroid, 'Android'],
             [IconBrandApple, 'iOS'],
-            [IconBrandChrome, 'Chrome'],
-            [IconBrowser, 'Edge'],
-            [IconBrowser, 'Safari'],
           ].map(([Icon, label]) => (
             <div key={label} className={styles.ppill}>
               <Icon size={13} aria-hidden />
@@ -128,7 +125,6 @@ export default function Hero() {
 
       <div className={styles.heroRight}>
         <PhoneMockup />
-        <DesktopMockup />
       </div>
     </div>
   )
