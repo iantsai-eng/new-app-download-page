@@ -1,6 +1,4 @@
-import {
-  IconShieldCheck, IconShare, IconAlertTriangle,
-} from '@tabler/icons-react'
+import { IconShieldCheck, IconPhone, IconEye } from '@tabler/icons-react'
 import styles from './Features.module.scss'
 
 function FeatureCard({ Icon, title, desc }) {
@@ -13,33 +11,29 @@ function FeatureCard({ Icon, title, desc }) {
   )
 }
 
-function Section({ id, label, title, subtitle, cards }) {
-  return (
-    <div className={styles.sec} id={id}>
-      <p className={styles.sl}>{label}</p>
-      <p className={styles.st}>{title}</p>
-      <p className={styles.ss}>{subtitle}</p>
-      <div className={styles.fgrid}>
-        {cards.map((c) => <FeatureCard key={c.title} {...c} />)}
-      </div>
-    </div>
-  )
-}
-
 export default function Features() {
   return (
-    <>
-      <Section
-        id="app-features"
-        label="Mobile app"
-        title="ScamAdviser App — features"
-        subtitle="Available for Android 10+ and iOS 14+"
-        cards={[
-          { Icon: IconShieldCheck, title: 'Real-time link scanning', desc: "URLs are checked instantly against ScamAdviser's scam database before you open them." },
-          { Icon: IconShare, title: 'Works in any app', desc: 'Long-press any link, share it to ScamAdviser, and get a result without leaving your current app.' },
-          { Icon: IconAlertTriangle, title: 'Instant popup alerts', desc: 'A warning appears automatically if a site looks suspicious, before you engage.' },
-        ]}
-      />
-    </>
+    <div className={styles.sec} id="app-features">
+      <p className={styles.sl}>Mobile app</p>
+      <p className={styles.st}>ScamAdviser App — features</p>
+      <p className={styles.ss}>Available for Android 10+ and iOS 14+</p>
+      <div className={styles.fgrid}>
+        <FeatureCard
+          Icon={IconShieldCheck}
+          title="Check Before You Click."
+          desc="Paste any URL and get an instant Trust Score — powered by the world's largest scam database. Results in 5 seconds."
+        />
+        <FeatureCard
+          Icon={IconPhone}
+          title="Know Who's Calling."
+          desc="We identify scam callers, auto-block fraud, and label your call history — all in one place."
+        />
+        <FeatureCard
+          Icon={IconEye}
+          title="Browse Without Fear."
+          desc="We monitor every site you visit in real time — dangerous links and phishing pages blocked before you even land."
+        />
+      </div>
+    </div>
   )
 }

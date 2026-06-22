@@ -28,18 +28,9 @@
   margin-bottom: 20px;
 }
 
-.whyGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  align-items: start;
-
-  @media (max-width: 700px) {
-    grid-template-columns: 1fr;
-  }
-}
-
 .whyProse {
+  margin-bottom: 20px;
+
   p {
     font-size: 13.5px;
     color: var(--mu);
@@ -67,10 +58,14 @@
   margin-top: 13px;
 }
 
-.whySide {
-  display: flex;
-  flex-direction: column;
+.whyBoxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .abox {
