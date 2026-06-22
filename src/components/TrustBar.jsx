@@ -11,12 +11,14 @@ const items = [
 export default function TrustBar() {
   return (
     <div className={styles.tbar}>
-      {items.map((text) => (
-        <div key={text} className={styles.ti}>
-          <span className={styles.td} />
-          {text}
-        </div>
-      ))}
+      <div className={styles.tbarInner}>
+        {items.map((text) => (
+          <div key={text} className={styles.ti}>
+            <span className={styles.td} />
+            {text}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

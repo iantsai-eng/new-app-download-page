@@ -1,8 +1,13 @@
 .hero {
   background: #1A1A2E;
-  padding: 48px 40px 40px;
   position: relative;
   overflow: hidden;
+}
+
+.heroInner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 40px 40px;
   display: flex;
   align-items: center;
   gap: 32px;

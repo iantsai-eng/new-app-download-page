@@ -1,6 +1,11 @@
 .tbar {
   background: var(--wh);
   border-bottom: 1px solid var(--br);
+}
+
+.tbarInner {
+  max-width: 900px;
+  margin: 0 auto;
   padding: 12px 40px;
   display: flex;
   gap: 20px;

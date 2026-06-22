@@ -93,6 +93,7 @@ export default function Hero() {
 
   return (
     <div className={styles.hero}>
+      <div className={styles.heroInner}>
       <div className={styles.heroLeft}>
         <div className={styles.eyebrow}>
           <div className={styles.el} />
@@ -125,6 +126,7 @@ export default function Hero() {
 
       <div className={styles.heroRight}>
         <PhoneMockup />
+      </div>
       </div>
     </div>
   )

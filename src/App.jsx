@@ -16,23 +16,25 @@ function Divider() {
 
 export default function App() {
   return (
-    <div className="page-wrap">
+    <>
       <Hero />
       <TrustBar />
-      <DownloadCards />
-      <Divider />
-      <HowItWorks />
-      <Divider />
-      <Features />
-      <Divider />
-      <CheckLinks />
-      <Divider />
-      <WhyScamAdviser />
-      <Divider />
-      <ScamTypes />
-      <Divider />
-      <FAQ />
-      <FooterCTA />
-    </div>
+      <div className="page-wrap">
+        <DownloadCards />
+        <Divider />
+        <HowItWorks />
+        <Divider />
+        <Features />
+        <Divider />
+        <CheckLinks />
+        <Divider />
+        <WhyScamAdviser />
+        <Divider />
+        <ScamTypes />
+        <Divider />
+        <FAQ />
+        <FooterCTA />
+      </div>
+    </>
   )
 }
