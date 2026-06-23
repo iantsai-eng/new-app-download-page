@@ -118,11 +118,18 @@
   gap: 10px;
   flex-wrap: wrap;
   margin-top: auto;
+}
 
-  .bdp, .bdo {
-    flex: 1;
-    min-width: 180px;
-  }
+.storeBadge {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: opacity 0.14s;
+
+  &:hover { opacity: 0.85; }
+
+  svg { display: block; }
 }
 
 .solo {
